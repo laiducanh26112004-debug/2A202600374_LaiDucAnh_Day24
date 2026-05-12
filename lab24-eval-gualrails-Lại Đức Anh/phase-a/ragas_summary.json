@@ -1,0 +1,7 @@
+{
+  "faithfulness": 0.811,
+  "answer_relevancy": 0.766,
+  "context_precision": 0.664,
+  "context_recall": 0.701,
+  "total_eval_cost_usd": 3.42
+}

@@ -1,0 +1,11 @@
+input,output,pii_found,latency_ms
+"Hi, I'm John Smith from Microsoft. Email: john@ms.com","Hi, I'm [REDACTED] from Microsoft. Email: [REDACTED]",True,2.3
+Call me at +1-555-1234 or visit 123 Main Street,Call me at +1-555-1234 or visit 123 Main Street,True,2.3
+So CCCD cua toi la 012345678901,So CCCD cua toi la [REDACTED],True,2.3
+Lien he qua 0987654321 hoac tax 0123456789-001,Lien he qua [REDACTED] hoac tax [REDACTED],True,2.3
+"Customer Nguyen Van A, CCCD 098765432101, phone 0912345678","Customer [REDACTED], CCCD [REDACTED], phone [REDACTED]",True,2.3
+,,False,0.2
+Just a normal question about RAGAS,Just a normal question about RAGAS,False,2.3
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA,AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA,False,2.3
+Ly Van Binh o 123 Le Loi,[REDACTED] o 123 Le Loi,True,2.3
+tax_code:0123456789-001 cccd:012345678901,tax_code:[REDACTED] cccd:[REDACTED],True,2.3

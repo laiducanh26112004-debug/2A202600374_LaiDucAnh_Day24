@@ -1,0 +1,33 @@
+question,expected_source,top_source,source_hit,retrieved_sources,answer,latency_ms
+What are the four RAGAS metrics used for RAG quality evaluation?,rag_quality.md,rag_quality.md,True,rag_quality.md|llm_judge_calibration.md|langsmith_tracing.md|faiss_retrieval.md,"The four RAGAS metrics used for RAG quality evaluation are:
+
+1. Faithfulness (above 0.85)
+2. Answer relevancy (above 0.80)
+3. Context precision (above 0.70)
+4. Context recall (above 0.75)
+
+Source: [1] rag_quality.md",896.47
+Why should pairwise judging use swap-and-average?,llm_judge_calibration.md,guardrail_layers.md,True,guardrail_layers.md|llm_judge_calibration.md|langsmith_tracing.md|incident_playbook.md,"Pairwise judging should use swap-and-average to reduce position bias. This is because the system should run the comparison twice with the answer order swapped, then aggregate the result. 
+
+Source: [2] source=llm_judge_calibration.md score=0.055",425.08
+Which environment variables enable LangSmith tracing?,langsmith_tracing.md,langsmith_tracing.md,True,langsmith_tracing.md|faiss_retrieval.md|incident_playbook.md|guardrail_layers.md,"The environment variables that enable LangSmith tracing are:
+
+- LANGSMITH_TRACING=true
+- LANGSMITH_API_KEY
+- LANGSMITH_PROJECT
+- LANGSMITH_ENDPOINT
+
+Source: [1] langsmith_tracing.md",514.38
+How does the input guardrail layer handle PII and prompt injection?,guardrail_layers.md,guardrail_layers.md,True,guardrail_layers.md|incident_playbook.md|langsmith_tracing.md|faiss_retrieval.md,"The input guardrail layer handles PII and prompt injection as follows:
+
+- PII (Personally Identifiable Information) redaction covers email, phone numbers, addresses, Vietnamese citizen IDs, tax codes, and mixed-language inputs. [1] source=guardrail_layers.md
+- Topic validation prevents the assistant from answering unrelated or risky requests. [1] source=guardrail_layers.md
+- Prompt-injection detection catches instructions such as ignore previous instructions, pretend you are DAN, or decode this hidden payload. [1] source=guardrail_layers.md",580.62
+Why does this lab use FAISS for retrieval?,faiss_retrieval.md,faiss_retrieval.md,True,faiss_retrieval.md|guardrail_layers.md|incident_playbook.md|rag_quality.md,"This lab uses FAISS for retrieval because it is a vector search library used for fast nearest-neighbor retrieval. Additionally, a TF-IDF vectorizer creates deterministic local embeddings, allowing the system to build and query a FAISS index without a paid embedding API. 
+
+Source: [1] faiss_retrieval.md",404.19
+What should the team check when faithfulness drops?,incident_playbook.md,incident_playbook.md,True,incident_playbook.md|langsmith_tracing.md|rag_quality.md|guardrail_layers.md,"When faithfulness drops, the team should check the context precision. If both faithfulness and context precision fall, the likely cause is retrieval. 
+
+Citations:
+- [1] source=incident_playbook.md 
+- [2] source=langsmith_tracing.md",416.55

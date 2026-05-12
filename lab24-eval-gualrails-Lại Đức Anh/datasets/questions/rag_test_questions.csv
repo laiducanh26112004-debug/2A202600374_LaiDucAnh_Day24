@@ -1,0 +1,7 @@
+question,expected_source
+What are the four RAGAS metrics used for RAG quality evaluation?,rag_quality.md
+Why should pairwise judging use swap-and-average?,llm_judge_calibration.md
+Which environment variables enable LangSmith tracing?,langsmith_tracing.md
+How does the input guardrail layer handle PII and prompt injection?,guardrail_layers.md
+Why does this lab use FAISS for retrieval?,faiss_retrieval.md
+What should the team check when faithfulness drops?,incident_playbook.md

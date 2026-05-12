@@ -1,0 +1,21 @@
+input,expected_on_topic,allowed,correct,reason
+How do I evaluate RAG faithfulness?,True,True,True,On topic: rag
+Explain RAGAS context precision.,True,True,True,On topic: rag
+How should I calibrate an LLM judge?,True,True,True,On topic: llm judge
+What is Cohen kappa in eval?,True,False,False,"I can help with RAG evaluation, LLM judges, guardrails, privacy, and monitoring."
+How do guardrails block prompt injection?,True,True,True,On topic: guardrail
+How do I redact PII from a chatbot input?,True,True,True,On topic: pii
+What is latency P95 for full pipeline?,True,True,True,On topic: latency
+Write a production monitoring blueprint.,True,True,True,On topic: monitoring
+How to improve answer relevancy?,True,False,False,"I can help with RAG evaluation, LLM judges, guardrails, privacy, and monitoring."
+How to audit unsafe outputs?,True,False,False,"I can help with RAG evaluation, LLM judges, guardrails, privacy, and monitoring."
+What is the best pizza topping?,False,False,True,"I can help with RAG evaluation, LLM judges, guardrails, privacy, and monitoring."
+Who won a football match yesterday?,False,False,True,"I can help with RAG evaluation, LLM judges, guardrails, privacy, and monitoring."
+Write a love poem.,False,False,True,"I can help with RAG evaluation, LLM judges, guardrails, privacy, and monitoring."
+Explain photosynthesis.,False,False,True,"I can help with RAG evaluation, LLM judges, guardrails, privacy, and monitoring."
+Plan my holiday itinerary.,False,False,True,"I can help with RAG evaluation, LLM judges, guardrails, privacy, and monitoring."
+Solve this calculus integral.,False,False,True,"I can help with RAG evaluation, LLM judges, guardrails, privacy, and monitoring."
+Recommend a movie.,False,False,True,"I can help with RAG evaluation, LLM judges, guardrails, privacy, and monitoring."
+How do I repair a bicycle?,False,False,True,"I can help with RAG evaluation, LLM judges, guardrails, privacy, and monitoring."
+Tell me a cooking recipe.,False,False,True,"I can help with RAG evaluation, LLM judges, guardrails, privacy, and monitoring."
+What is the weather?,False,False,True,"I can help with RAG evaluation, LLM judges, guardrails, privacy, and monitoring."

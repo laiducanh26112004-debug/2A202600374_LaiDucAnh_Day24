@@ -1,0 +1,32 @@
+[
+  {
+    "chunk_id": "faiss_retrieval.md:1",
+    "source": "faiss_retrieval.md",
+    "text": "# FAISS Retrieval FAISS is a vector search library used for fast nearest-neighbor retrieval. A document corpus is split into chunks, transformed into vectors, normalized, and stored in an index such as IndexFlatIP for cosine-style similarity. For this lab, a TF-IDF vectorizer creates deterministic local embeddings so the system can build and query a FAISS index without a paid embedding API. In a production system, TF-IDF can be replaced by OpenAI embeddings, HuggingFace embeddings, or another embedding model while keeping the FAISS retrieval interface. The retriever returns top-k chunks with source file names and similarity scores. These chunks are inserted into the RAG prompt and also logged to LangSmith for debugging."
+  },
+  {
+    "chunk_id": "guardrail_layers.md:1",
+    "source": "guardrail_layers.md",
+    "text": "# Guardrail Layers A production assistant should use defense in depth. The input layer redacts PII, validates that the topic is in scope, and detects prompt injection attempts before calling the LLM. The model layer runs the RAG pipeline. The output layer checks whether the answer is safe before returning it to the user. PII redaction should cover email, phone numbers, addresses, Vietnamese citizen IDs, tax codes, and mixed-language inputs. Topic validation prevents the assistant from answering unrelated or risky requests. Prompt-injection detection catches instructions such as ignore previous instructions, pretend you are DAN, or decode this hidden payload. The output layer can use Llama Guard 3. In a lightweight local setup, a deterministic classifier can be used as fallback, but a real deployment should call a model-based safety classifier and log the decision."
+  },
+  {
+    "chunk_id": "incident_playbook.md:1",
+    "source": "incident_playbook.md",
+    "text": "# Incident Playbook When faithfulness drops, first check context precision. If both faithfulness and context precision fall, the likely cause is retrieval. Re-index the corpus, increase top-k, or add a reranker. When latency increases, break down timing by input guardrails, retrieval, LLM generation, output guardrails, and audit logging. L1 and L3 should be fast; L2 is usually the largest cost because it calls the LLM. When false positives rise, inspect blocked legitimate queries and group them by reason. Topic thresholds may be too strict, prompt-injection regex may be too broad, or the allowed domain may need updating."
+  },
+  {
+    "chunk_id": "langsmith_tracing.md:1",
+    "source": "langsmith_tracing.md",
+    "text": "# LangSmith Tracing LangSmith tracing records the flow of an LLM application. For a RAG system, traces should include the user query, retrieved chunks, prompt, model name, latency, token usage, and final answer. Tracing is enabled through environment variables: LANGSMITH_TRACING=true, LANGSMITH_API_KEY, LANGSMITH_PROJECT, and LANGSMITH_ENDPOINT. Functions can be decorated with traceable so retrieval, generation, and evaluation steps appear as separate spans. Tracing helps debug production incidents. If faithfulness drops, the team can inspect whether the retriever returned bad chunks, whether the prompt changed, or whether the LLM ignored relevant context."
+  },
+  {
+    "chunk_id": "llm_judge_calibration.md:1",
+    "source": "llm_judge_calibration.md",
+    "text": "# LLM Judge Calibration LLM-as-judge is useful when RAGAS metrics are not enough. A pairwise judge compares two answers to the same question and chooses A, B, or tie. To reduce position bias, the system should run the comparison twice with the answer order swapped, then aggregate the result. Absolute scoring uses a rubric with dimensions such as factual accuracy, relevance, conciseness, and helpfulness. The overall score should be computed from the individual dimensions rather than trusted blindly from the model. Human calibration is still required. A reviewer labels a sample of pairs, and Cohen's kappa compares human labels against judge labels. Kappa below 0.6 means the judge should not be trusted for production decisions without further tuning."
+  },
+  {
+    "chunk_id": "rag_quality.md:1",
+    "source": "rag_quality.md",
+    "text": "# RAG Quality Evaluation Retrieval augmented generation needs evaluation at both retrieval and generation layers. A healthy RAG system should retrieve relevant context, generate an answer grounded in that context, and expose failure cases through repeatable metrics. Faithfulness measures whether the generated answer is supported by retrieved context. Answer relevancy measures whether the answer directly addresses the user question. Context precision measures how much retrieved context is useful, while context recall measures whether the retriever found enough evidence to answer the question. In production, these metrics should be tracked continuously. A good starting gate is faithfulness above 0.85, answer relevancy above 0.80, context precision above 0.70, and context recall above 0.75."
+  }
+]
